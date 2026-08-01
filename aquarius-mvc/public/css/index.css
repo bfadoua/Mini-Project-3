@@ -1,0 +1,113 @@
+
+body{
+    margin: 0px;
+}
+
+*{
+    box-sizing: border-box; 
+}
+
+.header-container{
+    display: flex;
+    flex-direction: row;
+}
+
+h1 {
+    font-size: 80px;
+    font-weight: bolder;
+    font-style: italic;
+    font-family: cursive;
+    color: hsl(31, 67%, 46%);
+}
+
+h2{
+    text-align: center;
+    font-weight: bold;
+    font-style: italic;
+    font-family: cursive;
+    color: hsl(31, 67%, 46%);
+}
+
+.title-container {
+    font-size: 50px;
+    color: hsl(31, 67%, 46%);
+    font: xx-large;
+    font-weight: bolder;
+    font-style: italic;
+    font-family: cursive;
+    order:  2;
+    flex-grow: 4;
+    align-self: center;
+}
+
+.logo-container{
+    padding: 10px;
+    margin: 10px;
+    order: 1;
+    flex-grow: 2;
+}
+
+#basic-navbar-nav {
+   background-color: black; 
+}
+
+.nav-menu{   
+    list-style-type: none;
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    justify-content: center;
+}
+
+#basic-nav-dropdown a{
+    display: none;
+    position: absolute;
+}
+
+.nav-menu a{
+    color: hsl(31, 67%, 46%);
+    font-size: large;
+    text-decoration: none;
+    font-family: cursive;
+    padding: 10px;
+    display: block;
+}
+
+.nav-menu li{
+    display: flex;
+}
+
+.nav-menu a:hover{
+    background-color: hsl(36, 14%, 29%);
+    cursor: pointer;
+}
+
+
+.images-box{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+}
+
+
+.footer-box{
+    display: flex;
+    background-color: black;
+    justify-content: center;
+    font-size:xx-large;
+    padding: 5px;
+    margin: 5px;
+    color: hsl(31, 67%, 46%);
+  
+}
+
+.form-container {
+    margin: 10px;
+    padding: 10px;
+    border: black;
+    border-style: solid;
+    width: 50vw;
+    height: 70vh;
+    border-radius: 10px;  
+}
