@@ -7,7 +7,7 @@ import Contact from '../views/Contact';
 function AppRoutes() {
   return (
       <Routes>
-        <Route path="/" element={<Slides />}/>
+        <Route path="/" element={<Slides />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />

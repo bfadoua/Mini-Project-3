@@ -1,23 +1,23 @@
-'use strict';
-const express = require('express');
-const Mongoose = require('mongoose');
-const app = express();
+import mongoose from 'mongoose';
 
-app.use(express.urlencoded({ extended: true }));
+const uri = process.env.MONGODB_URI || process.env.DB_URI || 'mongodb://127.0.0.1:27017/galleryDatabase';
 
-// if the connection fails, try 127.0.0.1 instead of localhost below
-const uri = process.env.DB_URI || 
-            "mongodb://127.0.0.1/galleryDatabase";
+const connectDB = async () => {
+  try {
+    await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 10000,
+      connectTimeoutMS: 10000
+    });
+    console.log('MongoDB Connected');
+  } catch (error) {
+    console.error('MongoDB Error:', error.message);
+    console.error('Check that MongoDB is running and that the URI is reachable. Example: mongodb://127.0.0.1:27017/galleryDatabase');
+    process.exit(1);
+  }
+};
 
-// connect to MongoDB
-Mongoose.connect(uri)
- .then(() => console.log('MongoDB Connected'))
- .catch(error => console.log('MongoDB Error:' +error.message));
+mongoose.connection.on('error', (error) => {
+  console.error('MongoDB connection error:', error);
+});
 
- // Get default connection
- const db = Mongoose.connection;
-
- // Bind connection to error event (to get notification of connection errors)
- db.on("error", console.error.bind(console, "MongoDB connection error:"));
-
- exports.Mongoose = Mongoose;
+export default connectDB;

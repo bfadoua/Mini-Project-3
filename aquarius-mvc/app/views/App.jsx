@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter } from 'react-router-dom';
-import Home from '../views/Home.jsx';
+import Home from './Home.jsx';
 import AppRoutes from '../routes/AppRoutes.jsx';
 import '../../public/css/index.css';
 
