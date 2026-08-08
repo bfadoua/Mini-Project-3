@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Container from 'react-bootstrap/Container';
@@ -36,7 +36,7 @@ function Contact() {
         setFormData({ firstName: '', lastName: '', email: '', comments: '', group1: '' });
       }
     } catch (error) {
-      setMessage('Unable to reach the server. Make sure the backend is running.');
+      setMessage('Problem with the backend');
       console.error(error);
     }
   };
@@ -95,8 +95,6 @@ function Contact() {
             <Button as="input" type="submit" value="Submit" variant="warning" />
             <Button as="input" type="reset" value="Reset" variant="warning" />
           </div>
-
-          {message ? <p className="text-center mt-3">{message}</p> : null}
         </div>
       </Form>
     </Container>
